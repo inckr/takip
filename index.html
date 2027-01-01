@@ -19,7 +19,6 @@
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
-    /* Noktalı defter (dot-grid) arka planı */
     .dot-grid {
       background-color: #fbfaf8;
       background-image: radial-gradient(#cbd5e1 1.25px, transparent 1.25px);
@@ -41,7 +40,6 @@
       font-family: 'Caveat', cursive;
     }
 
-    /* Bullet Journal Taralı (Hatched) Kutu Efekti - Yapıldı */
     .cell-done {
       background-color: #1e293b;
       background-image: repeating-linear-gradient(
@@ -54,7 +52,6 @@
       border-color: #0f172a;
     }
 
-    /* Bullet Journal X İşareti - Yapılmadı */
     .cell-missed {
       background-color: #ffffff;
       background-image:
@@ -63,7 +60,6 @@
       border-color: #94a3b8;
     }
 
-    /* Boş Kutu */
     .cell-empty {
       background-color: rgba(255, 255, 255, 0.75);
       border-color: #cbd5e1;
@@ -74,7 +70,6 @@
       background-color: #f1f5f9;
     }
 
-    /* İnce yatay kaydırma çubuğu */
     .custom-scroll::-webkit-scrollbar {
       height: 8px;
       width: 8px;
@@ -91,7 +86,6 @@
       background: #94a3b8;
     }
 
-    /* Mobil dokunmatik iyileştirmeleri */
     @media (max-width: 767px) {
       .touch-handle {
         width: 16px !important;
@@ -109,7 +103,6 @@
       }
     }
 
-    /* Sayı inputlarındaki okları gizle */
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -135,41 +128,39 @@
             </svg>
           </div>
           <div>
-            <h1 class="text-lg font-bold tracking-tight text-slate-900 leading-tight">Takip</h1>
-            <p class="text-[11px] text-slate-500 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+            <h1 class="text-lg font-bold tracking-tight text-slate-900 leading-tight whitespace-nowrap">Takip</h1>
+            <p class="text-[11px] text-slate-500 flex items-center gap-1 whitespace-nowrap">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block flex-shrink-0"></span>
               Yerel Hafıza (Sadece bu cihazda)
             </p>
           </div>
         </div>
 
         <!-- Ay / Yıl Navigasyonu -->
-        <div class="flex items-center bg-white border border-slate-300 rounded-xl p-1 shadow-xs">
-          <button id="prevMonthBtn" title="Önceki Ay" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-700 transition">
+        <div class="flex items-center bg-white border border-slate-300 rounded-xl p-1 shadow-xs flex-shrink-0">
+          <button id="prevMonthBtn" title="Önceki Ay" class="p-1 sm:p-1.5 rounded-lg hover:bg-slate-100 text-slate-700 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
           </button>
-          <span id="currentMonthLabel" class="px-3 text-sm font-semibold text-slate-800 min-w-[115px] sm:min-w-[125px] text-center select-none">Aralık 2026</span>
-          <button id="nextMonthBtn" title="Sonraki Ay" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-700 transition">
+          <span id="currentMonthLabel" class="px-1.5 sm:px-3 text-xs sm:text-sm font-semibold text-slate-800 min-w-[92px] sm:min-w-[125px] text-center select-none whitespace-nowrap">Aralık 2026</span>
+          <button id="nextMonthBtn" title="Sonraki Ay" class="p-1 sm:p-1.5 rounded-lg hover:bg-slate-100 text-slate-700 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
       </div>
 
       <!-- Özet Kartları ve Yedekleme -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Mini KPI'lar -->
-        <div class="hidden md:flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-1.5 shadow-xs">
-          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Ort. Uyku</span>
-          <span id="kpiAvgSleep" class="text-sm font-bold text-slate-900">0 s 0 dk</span>
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+        <div class="hidden xl:flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 shadow-xs whitespace-nowrap flex-shrink-0">
+          <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Ort. Uyku</span>
+          <span id="kpiAvgSleep" class="text-xs sm:text-sm font-bold text-slate-900">0 s 0 dk</span>
         </div>
-        <div class="hidden md:flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-1.5 shadow-xs">
-          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Okunan</span>
-          <span id="kpiTotalPages" class="text-sm font-bold text-slate-900">0 sayfa</span>
+        <div class="hidden xl:flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 shadow-xs whitespace-nowrap flex-shrink-0">
+          <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Okunan</span>
+          <span id="kpiTotalPages" class="text-xs sm:text-sm font-bold text-slate-900">0 sayfa</span>
         </div>
 
-        <!-- İşlem Butonları -->
-        <div class="flex items-center gap-1.5 ml-auto lg:ml-1">
-          <div class="flex items-center bg-white border border-slate-300 rounded-xl p-0.5 shadow-xs">
+        <div class="flex items-center gap-1.5 ml-auto lg:ml-1 flex-shrink-0">
+          <div class="flex items-center bg-white border border-slate-300 rounded-xl p-0.5 shadow-xs flex-shrink-0">
             <button id="undoBtn" title="Geri Al (Ctrl+Z)" disabled class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a5 5 0 015 5v2M3 10l4-4M3 10l4 4"/></svg>
             </button>
@@ -177,16 +168,26 @@
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10H11a5 5 0 00-5 5v2m15-7l-4-4m4 4l-4 4"/></svg>
             </button>
           </div>
-          <button id="exportBtn" class="hidden md:flex px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium items-center gap-1.5 transition shadow-xs">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span class="hidden sm:inline">Yedek İndir</span>
+          <button id="exportBtn" class="hidden md:flex px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium items-center gap-1.5 transition shadow-xs whitespace-nowrap flex-shrink-0">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span class="hidden lg:inline">Yedek İndir</span>
           </button>
-          <label for="importInput" class="hidden md:flex cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-medium items-center gap-1.5 transition shadow-xs">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-            <span class="hidden sm:inline">Yedek Yükle</span>
+          <label for="importInput" class="hidden md:flex cursor-pointer px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-medium items-center gap-1.5 transition shadow-xs whitespace-nowrap flex-shrink-0">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span class="hidden lg:inline">Yedek Yükle</span>
           </label>
           <input id="importInput" type="file" accept=".json" class="hidden" />
-          <button id="clearDemoBtn" title="Bu ayı temizle" class="hidden md:inline-block px-2.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-300 hover:border-rose-300 text-slate-600 hover:text-rose-600 text-xs font-medium transition">
+          <button id="driveSaveBtn" type="button" class="px-2 sm:px-2.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] sm:text-xs font-medium flex items-center gap-1 transition shadow-xs whitespace-nowrap flex-shrink-0" title="Google Drive'a kaydet">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1"/></svg>
+            <span class="sm:hidden">Kaydet</span>
+            <span class="hidden sm:inline">Drive'a Kaydet</span>
+          </button>
+          <button id="drivePullBtn" type="button" class="px-2 sm:px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-[11px] sm:text-xs font-medium flex items-center gap-1 transition shadow-xs whitespace-nowrap flex-shrink-0" title="Google Drive'dan çek">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1"/></svg>
+            <span class="sm:hidden">Çek</span>
+            <span class="hidden sm:inline">Drive'dan Çek</span>
+          </button>
+          <button id="clearDemoBtn" title="Bu ayı temizle" class="hidden md:inline-block px-2.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-300 hover:border-rose-300 text-slate-600 hover:text-rose-600 text-xs font-medium transition whitespace-nowrap flex-shrink-0">
             Temizle
           </button>
         </div>
@@ -213,11 +214,9 @@
               <ul class="space-y-1 text-slate-300 text-[10px] list-disc pl-3.5">
                 <li>İlerideki bir günü işaretlersen aradaki boş günler otomatik <b>×</b> olur.</li>
                 <li>Alışkanlık adına tıklayıp düzenleyebilir/silebilir, <b>⋮⋮</b> ikonundan sürükleyip sıralayabilirsin.</li>
-                <li>Dönem şeritlerini sürükleyip taşıyabilir, kenarlarından uzatıp kısaltabilirsin.</li>
+                <li>Dönem şeritlerini yukarı/aşağı taşıyabilirsin.</li>
                 <li>Renkli gün sayılarına tıklayınca o günün hatırlatıcıları açılır.</li>
-                <li><b>Alışkanlık Listesi</b> statiktir; o ay tabloda olanlar tikli gelir, listeden <b>×</b> ile silebilirsin.</li>
-                <li><b>+ Hatırlatıcı</b> penceresi otomatik olarak bugünün gününü seçili açar.</li>
-                <li><b>Ctrl+Z / Ctrl+Y</b> ile geri al/yinele, <b>Escape</b> ile açık pencereleri kapat.</li>
+                <li><b>A / D</b> tuşlarıyla aylar arasında geçiş yapabilirsin.</li>
               </ul>
             </div>
           </div>
@@ -299,11 +298,10 @@
               <button type="button" aria-label="Kitap takibi yardımı" class="w-4 h-4 rounded-full border border-slate-300 text-slate-400 hover:text-slate-700 hover:border-slate-500 text-[10px] font-bold flex items-center justify-center transition cursor-help">?</button>
               <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-0 top-6 z-40 w-64 p-3 rounded-xl bg-slate-900 text-white text-[11px] leading-relaxed shadow-lg">
                 <ul class="space-y-1 text-slate-300 text-[10px] list-disc pl-3.5">
-                  <li>Kitap şeridinin üstüne tıklayıp başlangıç/bitiş günlerini ve diğer bilgileri düzenleyebilirsin.</li>
-                  <li>Alttaki kitap etiketlerini sürükleyerek sırasını değiştirebilirsin.</li>
+                  <li>Kitap şeridinin üstüne tıklayıp başlangıç/bitiş tarihlerini ve diğer bilgileri düzenleyebilirsin.</li>
+                  <li>Kitap şeritlerini yukarı/aşağı sürükleyip satır değiştirebilirsin.</li>
                   <li><b>Bitmedi</b> seçili kitaplar günler ilerledikçe otomatik uzar.</li>
-                  <li><b>Bitti</b> seçili kitaplarda bitiş günü girilmesi zorunludur.</li>
-                  <li>İlerideki bir güne sayfa girince aradaki boş günler otomatik <b>×</b> olur.</li>
+                  <li><b>Bitti</b> seçili kitaplarda bitiş tarihi girilmesi zorunludur.</li>
                 </ul>
               </div>
             </div>
@@ -324,16 +322,6 @@
         <div class="flex items-center justify-between mb-3 pb-2 border-b-2 border-slate-900">
           <div class="flex items-center gap-2">
             <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900">Hedefler</h2>
-            <div class="relative group inline-flex items-center">
-              <button type="button" aria-label="Hedefler yardımı" class="w-4 h-4 rounded-full border border-slate-300 text-slate-400 hover:text-slate-700 hover:border-slate-500 text-[10px] font-bold flex items-center justify-center transition cursor-help">?</button>
-              <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute right-0 top-6 z-40 w-56 p-3 rounded-xl bg-slate-900 text-white text-[11px] leading-relaxed shadow-lg">
-                <ul class="space-y-1 text-slate-300 text-[10px] list-disc pl-3.5">
-                  <li>Hedef metnine tıklayarak düzenleyebilir, silebilir veya son tarih ekleyebilirsin.</li>
-                  <li>Hedefler türüne göre otomatik olarak <b>Haftalık → Aylık → Yıllık</b> sıralanır.</li>
-                  <li><b>Yıllık</b> hedefler son tarihine kadar sonraki aylara otomatik devreder.</li>
-                </ul>
-              </div>
-            </div>
           </div>
           <button id="openAddGoalModalBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 flex items-center gap-1 transition">
             <span>+</span> Ekle
@@ -649,27 +637,266 @@
   <!-- BİLDİRİM TOAST -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg"></div>
 
+  <!-- DRIVE ÇEKİM ONAY MODALI (confirm() yerine güvenli UI) -->
+  <div id="drivePullModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-sm p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-bold text-slate-900">Drive'dan Çek</h3>
+        <button data-close-modal="drivePullModal" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed mb-3">
+        Drive'daki <span class="font-semibold text-slate-800">takip-state.json</span> verisi mevcut yerel verinin üzerine yazılacak.
+      </p>
+      <div id="drivePullMeta" class="text-[11px] bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-700 mb-4"></div>
+      <div class="flex justify-end gap-2">
+        <button type="button" data-close-modal="drivePullModal" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50">İptal</button>
+        <button type="button" id="drivePullConfirmBtn" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800">Yedek Al &amp; Uygula</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'dijital_bullet_journal_v1';
+    const DRIVE_CONFIG = {
+      CLIENT_ID: '349245229131-pgnebheuca9cp6scregt02qevpvda4pp.apps.googleusercontent.com',
+      SCOPE: 'https://www.googleapis.com/auth/drive.file',
+      FILE_NAME: 'takip-state.json',
+      SCHEMA_VERSION: 1
+    };
+    const DRIVE_PRE_PULL_BACKUP_KEY = 'dijital_bullet_journal_pre_drive_pull_v1';
+
+    // Kural 1: Erişim token'ı yalnızca bellek içinde tutulur (localStorage'a yazılmaz).
+    let driveMemoryToken = null;
+    let driveTokenExpiresAt = 0;
+    let driveTokenClient = null;
+    let pendingDrivePayload = null;
+    let pendingDriveFileId = null;
+
+    function loadGoogleIdentityScript() {
+      return new Promise((resolve, reject) => {
+        if (window.google && window.google.accounts && window.google.accounts.oauth2) {
+          resolve();
+          return;
+        }
+        const existing = document.getElementById('gis-script');
+        if (existing) {
+          existing.addEventListener('load', () => resolve(), { once: true });
+          existing.addEventListener('error', () => reject(new Error('GIS script yüklenemedi.')), { once: true });
+          return;
+        }
+        const s = document.createElement('script');
+        s.id = 'gis-script';
+        s.src = 'https://accounts.google.com/gsi/client';
+        s.async = true;
+        s.defer = true;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('Google kimlik betiği yüklenemedi.'));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function requestDriveAccessToken(forcePrompt = false) {
+      if (!DRIVE_CONFIG.CLIENT_ID || DRIVE_CONFIG.CLIENT_ID.startsWith('YOUR_CLIENT_ID')) {
+        showToast('Önce DRIVE_CONFIG.CLIENT_ID alanına Client ID girin.');
+        throw new Error('Missing Client ID');
+      }
+      if (!forcePrompt && driveMemoryToken && Date.now() < driveTokenExpiresAt - 15000) {
+        return driveMemoryToken;
+      }
+      await loadGoogleIdentityScript();
+      return new Promise((resolve, reject) => {
+        driveTokenClient = window.google.accounts.oauth2.initTokenClient({
+          client_id: DRIVE_CONFIG.CLIENT_ID,
+          scope: DRIVE_CONFIG.SCOPE,
+          callback: (resp) => {
+            if (!resp || resp.error || !resp.access_token) {
+              reject(new Error((resp && resp.error) || 'İzin alınamadı.'));
+              return;
+            }
+            driveMemoryToken = resp.access_token;
+            driveTokenExpiresAt = Date.now() + (Number(resp.expires_in) || 3600) * 1000;
+            resolve(driveMemoryToken);
+          }
+        });
+        driveTokenClient.requestAccessToken({ prompt: forcePrompt ? 'consent' : '' });
+      });
+    }
+
+    // Kural 4: Boş veya bozuk state nesnesinin Drive'daki dosyayı ezmesini engelle.
+    function isStateSafeToUpload(st) {
+      if (!st || typeof st !== 'object') return false;
+      if (!st.months || typeof st.months !== 'object') return false;
+      const monthKeys = Object.keys(st.months);
+      if (monthKeys.length === 0) return false;
+      const hasAnyData = monthKeys.some(k => {
+        const m = st.months[k];
+        if (!m) return false;
+        const hLen = Array.isArray(m.habits) ? m.habits.length : 0;
+        const gLen = Array.isArray(m.goals) ? m.goals.length : 0;
+        const rLen = Array.isArray(m.reminders) ? m.reminders.length : 0;
+        const sLen = m.sleep ? Object.keys(m.sleep).length : 0;
+        const lLen = m.habitLogs ? Object.keys(m.habitLogs).length : 0;
+        return (hLen + gLen + rLen + sLen + lLen) > 0;
+      });
+      const gBooks = Array.isArray(st.globalBooks) ? st.globalBooks.length : 0;
+      const gEvents = Array.isArray(st.globalEvents) ? st.globalEvents.length : 0;
+      return hasAnyData || gBooks > 0 || gEvents > 0;
+    }
+
+    async function findDriveStateFile(token) {
+      const q = encodeURIComponent(`name = '${DRIVE_CONFIG.FILE_NAME}' and trashed = false`);
+      const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime)&pageSize=1`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) throw new Error('Drive dosya araması başarısız.');
+      const json = await res.json();
+      return (json.files && json.files[0]) || null;
+    }
+
+    // Kural 2: Tek dosya (takip-state.json) + schemaVersion & exportedAt damgası.
+    async function saveStateToDrive() {
+      try {
+        if (!isStateSafeToUpload(state)) {
+          showToast('Boş/eksik veri Drive üzerine yazılmadı.');
+          return;
+        }
+        const token = await requestDriveAccessToken(false);
+        const existing = await findDriveStateFile(token);
+
+        const envelope = {
+          schemaVersion: DRIVE_CONFIG.SCHEMA_VERSION,
+          exportedAt: new Date().toISOString(),
+          state
+        };
+        const bodyText = JSON.stringify(envelope, null, 2);
+
+        if (existing && existing.id) {
+          const res = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${existing.id}?uploadType=media`, {
+            method: 'PATCH',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            },
+            body: bodyText
+          });
+          if (!res.ok) throw new Error('Drive güncelleme başarısız.');
+          showToast('Drive güncellendi (takip-state.json).');
+        } else {
+          const boundary = 'takip_boundary_' + Date.now();
+          const metadata = JSON.stringify({
+            name: DRIVE_CONFIG.FILE_NAME,
+            mimeType: 'application/json'
+          });
+          const multipartBody =
+            `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metadata}\r\n` +
+            `--${boundary}\r\nContent-Type: application/json\r\n\r\n${bodyText}\r\n` +
+            `--${boundary}--`;
+
+          const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': `multipart/related; boundary=${boundary}`
+            },
+            body: multipartBody
+          });
+          if (!res.ok) throw new Error('Drive dosyası oluşturulamadı.');
+          showToast('Drive’a kaydedildi (takip-state.json).');
+        }
+      } catch (err) {
+        if (err && err.message !== 'Missing Client ID') {
+          showToast('Drive kaydı başarısız: ' + (err.message || 'hata'));
+        }
+      }
+    }
+
+    // Kural 3: Çekmeden önce önizleme + otomatik yerel yedek + onay.
+    async function prepareDrivePull() {
+      try {
+        const token = await requestDriveAccessToken(false);
+        const file = await findDriveStateFile(token);
+        if (!file || !file.id) {
+          showToast('Drive’da takip-state.json bulunamadı.');
+          return;
+        }
+        const res = await fetch(`https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!res.ok) throw new Error('Drive dosyası indirilemedi.');
+        const parsed = await res.json();
+        const remoteState = (parsed && parsed.months) ? parsed : (parsed && parsed.state);
+        if (!remoteState || !remoteState.months) {
+          showToast('Drive’daki JSON formatı geçersiz.');
+          return;
+        }
+
+        pendingDrivePayload = remoteState;
+        pendingDriveFileId = file.id;
+        const exportedAt = (parsed && parsed.exportedAt) ? new Date(parsed.exportedAt).toLocaleString('tr-TR') : (file.modifiedTime || 'Bilinmiyor');
+        const schemaVer = (parsed && parsed.schemaVersion) ? `v${parsed.schemaVersion}` : 'eski format';
+        const metaEl = document.getElementById('drivePullMeta');
+        if (metaEl) {
+          metaEl.innerHTML = `<div><b>Son Kayıt:</b> ${exportedAt}</div><div><b>Şema:</b> ${schemaVer}</div>`;
+        }
+        openModal('drivePullModal');
+      } catch (err) {
+        if (err && err.message !== 'Missing Client ID') {
+          showToast('Drive çekimi başarısız: ' + (err.message || 'hata'));
+        }
+      }
+    }
+
+    function applyDrivePullWithBackup() {
+      if (!pendingDrivePayload) return;
+      try {
+        // Çekim öncesi otomatik yerel yedek (localStorage + indirme)
+        const preBackup = JSON.stringify({
+          backedUpAt: new Date().toISOString(),
+          state
+        });
+        localStorage.setItem(DRIVE_PRE_PULL_BACKUP_KEY, preBackup);
+
+        const blob = new Blob([preBackup], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `takip-cekme-oncesi-yedek-${getMonthKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        state = pendingDrivePayload;
+        migrateEventsToGlobal();
+        migrateBooksToGlobal();
+        saveState();
+        renderAll();
+        closeModal('drivePullModal');
+        showToast('Yedek alındı ve Drive verisi uygulandı.');
+      } catch (err) {
+        showToast('Uygulama sırasında hata oluştu.');
+      } finally {
+        pendingDrivePayload = null;
+        pendingDriveFileId = null;
+      }
+    }
+
     const MONTH_NAMES_TR = [
       'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
       'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
     ];
 
     let sleepChartInstance = null;
-
-    // Mobil dikey haftalık görünüm durumu
     let mobileWeekIndex = Math.floor((new Date().getDate() - 1) / 7);
 
     function isMobilePortrait() {
       return window.innerWidth < 768;
     }
 
-    // Ay içindeki Pazartesi–Pazar takvim haftalarını hesapla
     function getMonthWeekCount(year, month) {
       const days = new Date(year, month + 1, 0).getDate();
-      const firstDow = new Date(year, month, 1).getDay(); // 0=Paz, 1=Pzt..6=Cmt
-      const offset = (firstDow + 6) % 7; // Pzt=0 .. Paz=6
+      const firstDow = new Date(year, month, 1).getDay();
+      const offset = (firstDow + 6) % 7;
       return Math.ceil((offset + days) / 7);
     }
 
@@ -687,12 +914,12 @@
         };
       }
       const firstDow = new Date(state.currentYear, state.currentMonth, 1).getDay();
-      const offset = (firstDow + 6) % 7; // Pzt=0 .. Paz=6
+      const offset = (firstDow + 6) % 7;
       const weekCount = Math.ceil((offset + days) / 7);
       mobileWeekIndex = Math.max(0, Math.min(weekCount - 1, mobileWeekIndex));
 
-      const gridStart = mobileWeekIndex * 7 - offset + 1; // <=0 ise önceki ay
-      const gridEnd = gridStart + 6; // >days ise sonraki ay
+      const gridStart = mobileWeekIndex * 7 - offset + 1;
+      const gridEnd = gridStart + 6;
       const startDay = Math.max(1, gridStart);
       const endDay = Math.min(days, gridEnd);
       const leadCount = Math.max(0, 1 - gridStart);
@@ -717,7 +944,6 @@
       const next = mobileWeekIndex + delta;
 
       if (next >= weekCount) {
-        // Son haftadan sola kaydırma -> sonraki ayın 1. haftası
         state.currentMonth++;
         if (state.currentMonth > 11) {
           state.currentMonth = 0;
@@ -730,7 +956,6 @@
       }
 
       if (next < 0) {
-        // İlk haftadan sağa kaydırma -> önceki ayın son haftası
         state.currentMonth--;
         if (state.currentMonth < 0) {
           state.currentMonth = 11;
@@ -757,7 +982,6 @@
       let ignoreSwipe = false;
       el.addEventListener('touchstart', (e) => {
         if (!isMobilePortrait() || !e.touches || !e.touches[0]) return;
-        // Dönem şeridi üzerinde dokunulduysa hafta kaydırmayı devre dışı bırak
         ignoreSwipe = !!(e.target && e.target.closest && e.target.closest('#eventsBand'));
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
@@ -817,13 +1041,6 @@
         reminders: [],
         events: []
       };
-    }
-
-    function ensureBookLogs(data) {
-      if (!data.bookLogs || typeof data.bookLogs !== 'object') {
-        data.bookLogs = {};
-      }
-      return data.bookLogs;
     }
 
     function getCurrentMonthData() {
@@ -1057,19 +1274,34 @@
       });
 
       tbody.innerHTML = '';
-      // Önceki ayın son günündeki alışkanlık durumlarını eşleştirmek için hazırla
+      // Önceki ve sonraki ay verilerini hazırla (mobil haftalık kesintisiz görünüm için)
       let prevY = state.currentYear;
       let prevM = state.currentMonth - 1;
       if (prevM < 0) { prevM = 11; prevY--; }
       const prevMonthData = state.months[getMonthKey(prevY, prevM)];
       const prevStatusByNormName = {};
+      const prevLogsByNormName = {};
       if (prevMonthData && Array.isArray(prevMonthData.habits) && prevMonthData.habitLogs) {
         prevMonthData.habits.forEach(ph => {
           const norm = (ph.name || '').trim().toLocaleLowerCase('tr-TR');
           const pLog = prevMonthData.habitLogs[ph.id];
-          if (norm && pLog && pLog[prevLastDay]) {
-            prevStatusByNormName[norm] = pLog[prevLastDay];
+          if (norm && pLog) {
+            prevLogsByNormName[norm] = pLog;
+            if (pLog[prevLastDay]) prevStatusByNormName[norm] = pLog[prevLastDay];
           }
+        });
+      }
+
+      let nextY = state.currentYear;
+      let nextM = state.currentMonth + 1;
+      if (nextM > 11) { nextM = 0; nextY++; }
+      const nextMonthData = state.months[getMonthKey(nextY, nextM)];
+      const nextLogsByNormName = {};
+      if (nextMonthData && Array.isArray(nextMonthData.habits) && nextMonthData.habitLogs) {
+        nextMonthData.habits.forEach(nh => {
+          const norm = (nh.name || '').trim().toLocaleLowerCase('tr-TR');
+          const nLog = nextMonthData.habitLogs[nh.id];
+          if (norm && nLog) nextLogsByNormName[norm] = nLog;
         });
       }
 
@@ -1103,10 +1335,18 @@
           `;
         }
 
+        const prevHabitLog = prevLogsByNormName[prevNorm] || {};
         for (let i = leadCount; i >= 1; i--) {
+          const pd = prevLastDay - i + 1;
+          const pStatus = prevHabitLog[pd] || 0;
+          const pCls = pStatus === 1
+            ? 'cell-done opacity-45'
+            : pStatus === 2
+              ? 'cell-missed opacity-45'
+              : 'border-dashed border-slate-200 bg-slate-50/60 opacity-45';
           rowHTML += `
             <td class="p-0.5 text-center">
-              <div class="w-6 h-6 mx-auto rounded-[4px] border border-dashed border-slate-200 bg-slate-50/60 opacity-45"></div>
+              <div class="w-6 h-6 mx-auto rounded-[4px] border ${pCls}" title="Önceki ay (${pd})"></div>
             </td>
           `;
         }
@@ -1124,10 +1364,17 @@
           `;
         }
 
+        const nextHabitLog = nextLogsByNormName[prevNorm] || {};
         for (let i = 1; i <= trailCount; i++) {
+          const nStatus = nextHabitLog[i] || 0;
+          const nCls = nStatus === 1
+            ? 'cell-done opacity-45'
+            : nStatus === 2
+              ? 'cell-missed opacity-45'
+              : 'border-dashed border-slate-200 bg-slate-50/60 opacity-45';
           rowHTML += `
             <td class="p-0.5 text-center">
-              <div class="w-6 h-6 mx-auto rounded-[4px] border border-dashed border-slate-200 bg-slate-50/60 opacity-45"></div>
+              <div class="w-6 h-6 mx-auto rounded-[4px] border ${nCls}" title="Sonraki ay (${i})"></div>
             </td>
           `;
         }
@@ -1356,10 +1603,8 @@
         bar.style.width = `${widthPct}%`;
         bar.style.height = `${laneHeight}px`;
         bar.style.bottom = `${lane * (laneHeight + laneGap)}px`;
-        bar.className = 'absolute flex items-center justify-center border-l-2 border-r-2 border-slate-700/80 bg-slate-100/95 hover:bg-slate-200/90 rounded-xs px-2 overflow-hidden shadow-xs cursor-ns-resize select-none touch-none';
-        bar.innerHTML = `
-          <span class="text-[10px] font-bold tracking-wider text-slate-800 truncate pointer-events-none">${ev.title}</span>
-        `;
+        bar.className = 'absolute flex items-center justify-center border-l-2 border-r-2 border-slate-700/80 bg-slate-100/95 hover:bg-slate-200/90 rounded-xs px-2 overflow-hidden shadow-xs cursor-pointer select-none touch-none';
+        bar.innerHTML = `<span class="text-[10px] font-bold tracking-wider text-slate-800 truncate pointer-events-none">${ev.title}</span>`;
         bar.title = `${ev.title} (${ev.startDate} → ${ev.endDate}) — Yukarı/aşağı taşıyabilir veya düzenlemek için tıklayabilirsin`;
 
         let startY = 0;
@@ -1380,7 +1625,7 @@
 
         bar.addEventListener('pointermove', (e) => {
           if (!bar.hasPointerCapture(e.pointerId)) return;
-          const dy = startY - e.clientY; // Yukarı sürükleme pozitif
+          const dy = startY - e.clientY;
           if (Math.abs(dy) > 4) moved = true;
           const laneDelta = Math.round(dy / (laneHeight + laneGap));
           const targetLane = Math.max(0, origLane + laneDelta);
@@ -1417,7 +1662,7 @@
     }
 
     function renderSleepChartAndInputs(data, days) {
-      const { startDay: viewStart, endDay: viewEnd, gridStart, isWeekSlice } = getVisibleDayRange(days);
+      const { startDay: viewStart, endDay: viewEnd, leadCount, trailCount, gridStart, isWeekSlice } = getVisibleDayRange(days);
       const sleepWrapper = document.getElementById('sleepInnerWrapper');
       if (sleepWrapper) {
         sleepWrapper.className = isWeekSlice ? 'w-full min-w-0 h-full' : 'min-w-[760px] sm:min-w-[820px] h-full';
@@ -1428,6 +1673,25 @@
       for (let d = 1; d <= days; d++) labels.push(d);
 
       const values = [];
+      // Mobil haftalık görünümde önceki ayın son günlerindeki uyku verileri
+      if (isWeekSlice && leadCount > 0) {
+        let prevY = state.currentYear;
+        let prevM = state.currentMonth - 1;
+        if (prevM < 0) { prevM = 11; prevY--; }
+        const prevData = state.months[getMonthKey(prevY, prevM)];
+        if (prevData && prevData.sleep) {
+          for (let i = leadCount; i >= 1; i--) {
+            const pd = prevLastDay - i + 1;
+            if (prevData.sleep[pd] !== undefined && prevData.sleep[pd] !== '') {
+              const v = Number(prevData.sleep[pd]);
+              if (!isNaN(v)) {
+                values.push({ x: (1 - i) - 0.5, y: v, day: 1 - i, displayDay: pd, isNeighbor: true });
+              }
+            }
+          }
+        }
+      }
+
       let sum = 0;
       let count = 0;
       for (let d = 1; d <= days; d++) {
@@ -1435,10 +1699,28 @@
           const v = Number(data.sleep[d]);
           if (!isNaN(v)) {
             if (d >= viewStart && d <= viewEnd) {
-              values.push({ x: d - 0.5, y: v, day: d });
+              values.push({ x: d - 0.5, y: v, day: d, displayDay: d, isNeighbor: false });
             }
             sum += v;
             count++;
+          }
+        }
+      }
+
+      // Mobil haftalık görünümde sonraki ayın ilk günlerindeki uyku verileri
+      if (isWeekSlice && trailCount > 0) {
+        let nextY = state.currentYear;
+        let nextM = state.currentMonth + 1;
+        if (nextM > 11) { nextM = 0; nextY++; }
+        const nextData = state.months[getMonthKey(nextY, nextM)];
+        if (nextData && nextData.sleep) {
+          for (let i = 1; i <= trailCount; i++) {
+            if (nextData.sleep[i] !== undefined && nextData.sleep[i] !== '') {
+              const v = Number(nextData.sleep[i]);
+              if (!isNaN(v)) {
+                values.push({ x: (days + i) - 0.5, y: v, day: days + i, displayDay: i, isNeighbor: true });
+              }
+            }
           }
         }
       }
@@ -1488,7 +1770,7 @@
               borderColor: '#0f172a',
               backgroundColor: 'rgba(15, 23, 42, 0.08)',
               borderWidth: 2,
-              pointBackgroundColor: '#0f172a',
+              pointBackgroundColor: (c) => (c.raw && c.raw.isNeighbor) ? 'rgba(15, 23, 42, 0.35)' : '#0f172a',
               pointBorderColor: '#ffffff',
               pointBorderWidth: 1.5,
               pointRadius: 4,
@@ -1499,12 +1781,14 @@
                 borderColor: (c) => {
                   const p0 = c.p0 && c.p0.raw;
                   const p1 = c.p1 && c.p1.raw;
+                  if ((p0 && p0.isNeighbor) || (p1 && p1.isNeighbor)) return 'rgba(15, 23, 42, 0.25)';
                   if (p0 && p1 && (p1.day - p0.day > 1)) return 'rgba(15, 23, 42, 0.35)';
                   return '#0f172a';
                 },
                 borderDash: (c) => {
                   const p0 = c.p0 && c.p0.raw;
                   const p1 = c.p1 && c.p1.raw;
+                  if ((p0 && p0.isNeighbor) || (p1 && p1.isNeighbor)) return [4, 4];
                   if (p0 && p1 && (p1.day - p0.day > 1)) return [5, 5];
                   return undefined;
                 }
@@ -1518,7 +1802,7 @@
             onClick: (evt, elements, chart) => {
               if (elements.length > 0) {
                 const point = values[elements[0].index];
-                if (point) {
+                if (point && !point.isNeighbor) {
                   openSleepModal(point.day, data.sleep[point.day]);
                   return;
                 }
@@ -1549,8 +1833,9 @@
                 callbacks: {
                   title: (items) => {
                     const pt = items[0].raw;
-                    const prevLabel = pt.day === 1 ? prevLastDay : pt.day - 1;
-                    return `${prevLabel} → ${pt.day} Gecesi`;
+                    const labelDay = pt.displayDay || pt.day;
+                    const prevLabel = labelDay === 1 ? prevLastDay : labelDay - 1;
+                    return `${prevLabel} → ${labelDay} Gecesi${pt.isNeighbor ? ' (Komşu Ay)' : ''}`;
                   },
                   label: (item) => `${formatSleepDuration(item.raw.y)} uyku`
                 }
@@ -1720,16 +2005,8 @@
       list.innerHTML = '';
 
       const scopeOrder = { weekly: 0, monthly: 1, yearly: 2 };
-      const scopeDot = {
-        weekly: 'bg-emerald-500',
-        monthly: 'bg-blue-500',
-        yearly: 'bg-amber-500'
-      };
-      const scopeLabel = {
-        weekly: 'Haftalık',
-        monthly: 'Aylık',
-        yearly: 'Yıllık'
-      };
+      const scopeDot = { weekly: 'bg-emerald-500', monthly: 'bg-blue-500', yearly: 'bg-amber-500' };
+      const scopeLabel = { weekly: 'Haftalık', monthly: 'Aylık', yearly: 'Yıllık' };
       const shortMonths = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 
       const today = new Date();
@@ -1770,25 +2047,17 @@
         let dueText = '';
         if (goal.dueDay) {
           const isOtherMonth = goal.dueMonth !== undefined && goal.dueMonth !== null && Number(goal.dueMonth) !== state.currentMonth;
-          dueText = isOtherMonth
-            ? `${goal.dueDay} ${shortMonths[Number(goal.dueMonth)] || ''}`
-            : `${goal.dueDay}`;
+          dueText = isOtherMonth ? `${goal.dueDay} ${shortMonths[Number(goal.dueMonth)] || ''}` : `${goal.dueDay}`;
         }
         const dueBadge = dueText
           ? `<span class="flex-shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border tabular-nums ${isOverdue ? 'bg-rose-50 text-rose-600 border-rose-200' : 'bg-slate-100 text-slate-600 border-slate-200'}" title="Son tarih">${dueText}</span>`
           : '';
 
         const boxCls = goal.done ? 'cell-done' : (isOverdue ? 'cell-missed' : 'cell-empty');
-        const textCls = goal.done
-          ? 'line-through text-slate-400'
-          : (isOverdue ? 'text-slate-500 font-medium' : 'text-slate-800 font-medium');
+        const textCls = goal.done ? 'line-through text-slate-400' : (isOverdue ? 'text-slate-500 font-medium' : 'text-slate-800 font-medium');
 
         li.innerHTML = `
-          <button
-            data-toggle-goal="${goal.id}"
-            class="w-5 h-5 rounded-[4px] border flex-shrink-0 transition-transform active:scale-90 ${boxCls}"
-            title="${isOverdue ? 'Tarihi geçti (tamamlamak için tıkla)' : 'İşaretle'}"
-          ></button>
+          <button data-toggle-goal="${goal.id}" class="w-5 h-5 rounded-[4px] border flex-shrink-0 transition-transform active:scale-90 ${boxCls}" title="${isOverdue ? 'Tarihi geçti (tamamlamak için tıkla)' : 'İşaretle'}"></button>
           <span data-edit-goal="${goal.id}" class="text-xs leading-snug flex-1 min-w-0 truncate cursor-pointer ${textCls}" title="Düzenlemek veya silmek için tıkla">${goal.text}</span>
           ${dueBadge}
           <span class="w-2.5 h-2.5 rounded-full flex-shrink-0 ${scopeDot[scope]}" title="${scopeLabel[scope]} hedef"></span>
@@ -1819,7 +2088,6 @@
           <span class="h-px flex-1 bg-slate-300"></span>
         `;
         list.appendChild(overdueDivider);
-
         overdueGoals.forEach(goal => renderGoalItem(goal, true));
       }
 
@@ -1934,6 +2202,7 @@
         }
       });
     }
+
     function renderReadingTracker(data, days) {
       const pillsBar = document.getElementById('booksPillsBar');
       const container = document.getElementById('readingGridContainer');
@@ -1952,9 +2221,7 @@
       if (books.length > 1) {
         const allPill = document.createElement('span');
         allPill.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold cursor-pointer transition ${
-          isTotalMode
-            ? 'bg-slate-900 text-white border-slate-900'
-            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+          isTotalMode ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
         }`;
         allPill.textContent = '∑ Toplam';
         allPill.addEventListener('click', () => {
@@ -1964,15 +2231,14 @@
         });
         pillsBar.appendChild(allPill);
       }
+
       books.forEach((book, idx) => {
         const isActive = book.id === state.activeBookId;
         const pill = document.createElement('span');
         pill.draggable = true;
         pill.dataset.bookIdx = idx;
         pill.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-medium cursor-grab active:cursor-grabbing transition ${
-          isActive
-            ? 'bg-slate-900 text-white border-slate-900'
-            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+          isActive ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
         }`;
         pill.innerHTML = `
           <span class="w-2 h-2 rounded-full flex-shrink-0" style="background-color:${isActive ? '#ffffff' : (book.color || '#0f172a')}"></span>
@@ -2073,7 +2339,6 @@
       let activeCumulative = activeBook ? (Number(activeBook.startPage) || 0) : 0;
       let totalAllCumulative = 0;
 
-      // Bu aydan önceki sayfa toplamlarını aktif kitap için ekle
       if (activeBook) {
         const monthStartISO = toISODate(state.currentYear, state.currentMonth, 1);
         Object.keys(activeLogs).forEach(iso => {
@@ -2146,9 +2411,7 @@
         const leftPct = (startIdx / gridCount) * 100;
         const widthPct = ((endIdx - startIdx + 1) / gridCount) * 100;
         const bottomPx = laneIndex * (laneHeight + laneGap);
-        const progressPct = totalBookPages > 0
-          ? Math.max(0, Math.min(100, (readPagesSum / totalBookPages) * 100))
-          : 0;
+        const progressPct = totalBookPages > 0 ? Math.max(0, Math.min(100, (readPagesSum / totalBookPages) * 100)) : 0;
 
         const bar = document.createElement('div');
         bar.style.left = `${leftPct}%`;
@@ -2158,10 +2421,8 @@
         if (totalBookPages > 0) {
           bar.style.background = `linear-gradient(to right, rgba(187, 247, 208, 0.75) 0%, rgba(187, 247, 208, 0.75) ${progressPct}%, rgba(254, 202, 202, 0.65) ${progressPct}%, rgba(254, 202, 202, 0.65) 100%)`;
         }
-        bar.className = `absolute flex items-center justify-center border-l-2 border-r-2 border-slate-700/80 ${totalBookPages > 0 ? '' : 'bg-slate-100/95 hover:bg-slate-200/90'} rounded-xs px-2 overflow-hidden shadow-xs cursor-ns-resize select-none touch-none`;
-        bar.innerHTML = `
-          <span class="text-[10px] font-bold tracking-wider text-slate-800 truncate pointer-events-none">${book.shortName}${totalBookPages > 0 ? ` (%${Math.round(progressPct)})` : ''}</span>
-        `;
+        bar.className = `absolute flex items-center justify-center border-l-2 border-r-2 border-slate-700/80 ${totalBookPages > 0 ? '' : 'bg-slate-100/95 hover:bg-slate-200/90'} rounded-xs px-2 overflow-hidden shadow-xs cursor-pointer select-none touch-none`;
+        bar.innerHTML = `<span class="text-[10px] font-bold tracking-wider text-slate-800 truncate pointer-events-none">${book.shortName}${totalBookPages > 0 ? ` (%${Math.round(progressPct)})` : ''}</span>`;
         bar.title = totalBookPages > 0
           ? `${book.name} — ${readPagesSum}/${totalBookPages} sayfa (${Math.round(progressPct)}%) — Yukarı/aşağı taşıyabilir veya düzenlemek için tıklayabilirsin`
           : `${book.name} (${book.startDate} → ${book.endDate || 'Devam ediyor'}) — Yukarı/aşağı taşıyabilir veya düzenlemek için tıklayabilirsin`;
@@ -2184,7 +2445,7 @@
 
         bar.addEventListener('pointermove', (e) => {
           if (!bar.hasPointerCapture(e.pointerId)) return;
-          const dy = startY - e.clientY; // Yukarı sürükleme pozitif
+          const dy = startY - e.clientY;
           if (Math.abs(dy) > 4) moved = true;
           const laneDelta = Math.round(dy / (laneHeight + laneGap));
           const targetLane = Math.max(0, origLane + laneDelta);
@@ -2239,9 +2500,33 @@
 
       for (let i = leadCount; i >= 1; i--) {
         const pd = prevLastDay - i + 1;
+        const pISO = toISODate(state.currentYear, state.currentMonth - 1, pd);
+        let pStatus = 0;
+        let pPages = 0;
+        if (isTotalMode) {
+          books.forEach(b => {
+            const bl = gLogs[b.id] && gLogs[b.id][pISO];
+            if (bl) {
+              if (Number(bl.pages) > 0) pPages += Number(bl.pages);
+              if (bl.status === 1) pStatus = 1;
+              else if (bl.status === 2 && pStatus === 0) pStatus = 2;
+            }
+          });
+        } else if (activeBook) {
+          const bl = gLogs[activeBook.id] && gLogs[activeBook.id][pISO];
+          if (bl) {
+            pStatus = bl.status || 0;
+            pPages = Number(bl.pages) || 0;
+          }
+        }
+        const pStatusCls = pStatus === 1
+          ? 'cell-done opacity-45'
+          : pStatus === 2
+            ? 'cell-missed opacity-45'
+            : 'border-dashed border-slate-300 bg-slate-50/70 opacity-50';
         dayHead += `<th class="p-0.5 text-[11px] font-medium text-slate-400 opacity-50 text-center" title="Önceki ay (${pd})">${pd}</th>`;
-        statusRow += `<td class="p-0.5 text-center"><div class="w-6 h-6 mx-auto rounded-[4px] border border-dashed border-slate-300 bg-slate-50/70 opacity-50"></div></td>`;
-        pagesRow += `<td class="p-0.5 text-center"><div class="w-full max-w-[30px] h-[22px] mx-auto rounded border border-dashed border-slate-200 bg-slate-50/40 opacity-40"></div></td>`;
+        statusRow += `<td class="p-0.5 text-center"><div class="w-6 h-6 mx-auto rounded-[4px] border ${pStatusCls}"></div></td>`;
+        pagesRow += `<td class="p-0.5 text-center"><div class="w-full max-w-[30px] h-[22px] mx-auto rounded border border-dashed border-slate-200 bg-slate-50/40 text-[10px] text-slate-400 flex items-center justify-center opacity-60">${pPages > 0 ? pPages : ''}</div></td>`;
         totalRow += `<td class="p-0.5 text-center text-[10px] text-slate-300"></td>`;
       }
 
@@ -2265,34 +2550,45 @@
         dayHead += `<th class="p-0.5 text-[11px] ${isToday ? 'font-extrabold text-slate-900 underline decoration-2 underline-offset-2' : 'font-semibold text-slate-600'} text-center">${d}</th>`;
         statusRow += `
           <td class="p-0.5 text-center">
-            <button
-              data-read-status-day="${d}"
-              ${isTotalMode ? 'disabled' : ''}
-              class="w-6 h-6 rounded-[4px] border transition-transform active:scale-90 ${cls} ${isOtherOnly ? 'opacity-40' : ''} ${isTotalMode ? 'cursor-default' : ''} inline-block align-middle"
-              title="${isTotalMode ? 'Toplam görünümde düzenlemek için bir kitap seç' : (isOtherOnly ? 'Başka kitapta okuma var (Gün ' + d + ')' : 'Gün ' + d + ' okuma durumu')}"
-            ></button>
+            <button data-read-status-day="${d}" ${isTotalMode ? 'disabled' : ''} class="w-6 h-6 rounded-[4px] border transition-transform active:scale-90 ${cls} ${isOtherOnly ? 'opacity-40' : ''} ${isTotalMode ? 'cursor-default' : ''} inline-block align-middle"></button>
           </td>
         `;
         pagesRow += `
           <td class="p-0.5 text-center">
-            <input
-              type="number"
-              min="0"
-              data-read-pages-day="${d}"
-              ${isTotalMode ? 'disabled' : ''}
-              value="${pages}"
-              placeholder="${otherPlaceholder}"
-              class="w-full max-w-[30px] text-center text-[10px] py-0.5 rounded border border-slate-200 bg-white focus:outline-none focus:border-slate-700 font-medium text-slate-800 ${isTotalMode ? 'bg-slate-50 text-slate-700 cursor-default' : ''}"
-            />
+            <input type="number" min="0" data-read-pages-day="${d}" ${isTotalMode ? 'disabled' : ''} value="${pages}" placeholder="${otherPlaceholder}" class="w-full max-w-[30px] text-center text-[10px] py-0.5 rounded border border-slate-200 bg-white focus:outline-none focus:border-slate-700 font-medium text-slate-800 ${isTotalMode ? 'bg-slate-50 text-slate-700 cursor-default' : ''}" />
           </td>
         `;
         totalRow += `<td class="p-0.5 text-center text-[10px] font-bold ${cumulativeForDay[d] !== undefined ? 'text-slate-800' : 'text-slate-400'} tabular-nums">${cum}</td>`;
       }
 
       for (let i = 1; i <= trailCount; i++) {
+        const nISO = toISODate(state.currentYear, state.currentMonth + 1, i);
+        let nStatus = 0;
+        let nPages = 0;
+        if (isTotalMode) {
+          books.forEach(b => {
+            const bl = gLogs[b.id] && gLogs[b.id][nISO];
+            if (bl) {
+              if (Number(bl.pages) > 0) nPages += Number(bl.pages);
+              if (bl.status === 1) nStatus = 1;
+              else if (bl.status === 2 && nStatus === 0) nStatus = 2;
+            }
+          });
+        } else if (activeBook) {
+          const bl = gLogs[activeBook.id] && gLogs[activeBook.id][nISO];
+          if (bl) {
+            nStatus = bl.status || 0;
+            nPages = Number(bl.pages) || 0;
+          }
+        }
+        const nStatusCls = nStatus === 1
+          ? 'cell-done opacity-45'
+          : nStatus === 2
+            ? 'cell-missed opacity-45'
+            : 'border-dashed border-slate-300 bg-slate-50/70 opacity-50';
         dayHead += `<th class="p-0.5 text-[11px] font-medium text-slate-400 opacity-50 text-center" title="Sonraki ay (${i})">${i}</th>`;
-        statusRow += `<td class="p-0.5 text-center"><div class="w-6 h-6 mx-auto rounded-[4px] border border-dashed border-slate-300 bg-slate-50/70 opacity-50"></div></td>`;
-        pagesRow += `<td class="p-0.5 text-center"><div class="w-full max-w-[30px] h-[22px] mx-auto rounded border border-dashed border-slate-200 bg-slate-50/40 opacity-40"></div></td>`;
+        statusRow += `<td class="p-0.5 text-center"><div class="w-6 h-6 mx-auto rounded-[4px] border ${nStatusCls}"></div></td>`;
+        pagesRow += `<td class="p-0.5 text-center"><div class="w-full max-w-[30px] h-[22px] mx-auto rounded border border-dashed border-slate-200 bg-slate-50/40 text-[10px] text-slate-400 flex items-center justify-center opacity-60">${nPages > 0 ? nPages : ''}</div></td>`;
         totalRow += `<td class="p-0.5 text-center text-[10px] text-slate-300"></td>`;
       }
 
@@ -2310,17 +2606,13 @@
       if (!isTotalMode && activeBook) {
         const autoFillPreviousEmptyDays = (targetDay) => {
           const sDate = parseISODate(activeBook.startDate);
-          const startDayInMonth = (sDate && sDate.getFullYear() === state.currentYear && sDate.getMonth() === state.currentMonth)
-            ? sDate.getDate()
-            : 1;
+          const startDayInMonth = (sDate && sDate.getFullYear() === state.currentYear && sDate.getMonth() === state.currentMonth) ? sDate.getDate() : 1;
           for (let d = startDayInMonth; d < targetDay; d++) {
             const iso = toISODate(state.currentYear, state.currentMonth, d);
             const entry = activeLogs[iso];
             const hasStatus = entry && entry.status && entry.status !== 0;
             const hasPages = entry && Number(entry.pages) > 0;
-            if (!hasStatus && !hasPages) {
-              activeLogs[iso] = { status: 2, pages: '' };
-            }
+            if (!hasStatus && !hasPages) activeLogs[iso] = { status: 2, pages: '' };
           }
         };
 
@@ -2330,9 +2622,7 @@
             const iso = toISODate(state.currentYear, state.currentMonth, d);
             const cur = activeLogs[iso] || { status: 0, pages: '' };
             const nextStatus = ((cur.status || 0) + 1) % 3;
-            if (nextStatus === 1 || nextStatus === 2) {
-              autoFillPreviousEmptyDays(d);
-            }
+            if (nextStatus === 1 || nextStatus === 2) autoFillPreviousEmptyDays(d);
             activeLogs[iso] = { ...cur, status: nextStatus };
             gLogs[activeBook.id] = activeLogs;
             saveState();
@@ -2406,11 +2696,8 @@
     function setExamKind(kind) {
       document.getElementById('remExamKindInput').value = kind;
       document.querySelectorAll('button[data-exam-kind]').forEach(btn => {
-        if (btn.dataset.examKind === kind) {
-          btn.className = 'py-1.5 text-xs font-semibold rounded-lg bg-white text-rose-600 shadow-xs transition';
-        } else {
-          btn.className = 'py-1.5 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition';
-        }
+        if (btn.dataset.examKind === kind) btn.className = 'py-1.5 text-xs font-semibold rounded-lg bg-white text-rose-600 shadow-xs transition';
+        else btn.className = 'py-1.5 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition';
       });
     }
 
@@ -2459,10 +2746,7 @@
         card.className = `p-2.5 rounded-xl border flex items-start justify-between gap-2 transition hover:brightness-95 ${
           isExam ? 'bg-rose-50/80 border-rose-200' : 'bg-blue-50/80 border-blue-200'
         }`;
-        const examMeta = isExam ? [
-          rem.examRoom ? `Sınıf: ${rem.examRoom}` : '',
-          rem.examHall ? `Amfi: ${rem.examHall}` : ''
-        ].filter(Boolean).join(' • ') : '';
+        const examMeta = isExam ? [rem.examRoom ? `Sınıf: ${rem.examRoom}` : '', rem.examHall ? `Amfi: ${rem.examHall}` : ''].filter(Boolean).join(' • ') : '';
         card.innerHTML = `
           <div data-edit-rem="${rem.id}" class="min-w-0 flex-1 cursor-pointer" title="Düzenlemek için tıkla">
             <div class="flex items-center gap-1.5">
@@ -2485,19 +2769,14 @@
 
       list.querySelectorAll('[data-edit-rem]').forEach(el => {
         el.addEventListener('click', () => {
-          const id = el.dataset.editRem;
-          const rem = data.reminders.find(r => r.id === id);
-          if (rem) {
-            closeModal('dayRemindersModal');
-            openReminderModal(day, rem);
-          }
+          const rem = data.reminders.find(r => r.id === el.dataset.editRem);
+          if (rem) { closeModal('dayRemindersModal'); openReminderModal(day, rem); }
         });
       });
 
       list.querySelectorAll('button[data-del-rem]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const id = btn.dataset.delRem;
-          data.reminders = data.reminders.filter(r => r.id !== id);
+          data.reminders = data.reminders.filter(r => r.id !== btn.dataset.delRem);
           saveState();
           renderHabits(data, getDaysInMonth());
           renderMiniAgenda(data, getDaysInMonth());
@@ -2516,13 +2795,11 @@
     }
 
     let pendingHabitDuplicateName = null;
-
     function resetHabitDuplicateWarning() {
       pendingHabitDuplicateName = null;
       const warn = document.getElementById('habitDuplicateWarning');
       if (warn) warn.classList.add('hidden');
     }
-
     function hasHabitInLibrary(name) {
       const norm = (name || '').trim().toLocaleLowerCase('tr-TR');
       if (!norm) return false;
@@ -2536,15 +2813,10 @@
       pastList.innerHTML = '';
 
       const lib = Array.isArray(state.habitLibrary) ? state.habitLibrary : [];
-      if (lib.length === 0) {
-        pastSection.classList.add('hidden');
-        return;
-      }
+      if (lib.length === 0) { pastSection.classList.add('hidden'); return; }
 
       const data = getCurrentMonthData();
-      const currentMonthNorms = new Set(
-        (data.habits || []).map(h => (h.name || '').trim().toLocaleLowerCase('tr-TR'))
-      );
+      const currentMonthNorms = new Set((data.habits || []).map(h => (h.name || '').trim().toLocaleLowerCase('tr-TR')));
 
       pastSection.classList.remove('hidden');
       lib.forEach((name, idx) => {
@@ -2578,48 +2850,28 @@
     }
 
     document.getElementById('openAddGoalModalBtn').addEventListener('click', () => openGoalModal(null));
-    document.querySelectorAll('button[data-goal-scope]').forEach(btn => {
-      btn.addEventListener('click', () => setGoalScope(btn.dataset.goalScope));
-    });
+    document.querySelectorAll('button[data-goal-scope]').forEach(btn => btn.addEventListener('click', () => setGoalScope(btn.dataset.goalScope)));
+    document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.closeModal)));
 
-    document.querySelectorAll('[data-close-modal]').forEach(btn => {
-      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
-    });
-
-    // Pop-up dışındaki karartılmış alana tıklayınca/dokununca kapat
-    ['eventModal', 'habitModal', 'goalModal', 'reminderModal', 'dayRemindersModal', 'bookModal', 'sleepModal'].forEach(id => {
+    ['eventModal', 'habitModal', 'goalModal', 'reminderModal', 'dayRemindersModal', 'bookModal', 'sleepModal', 'drivePullModal'].forEach(id => {
       const overlay = document.getElementById(id);
-      if (overlay) {
-        overlay.addEventListener('click', e => {
-          if (e.target === overlay) closeModal(id);
-        });
-      }
+      if (overlay) overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(id); });
     });
 
     document.getElementById('prevMonthBtn').addEventListener('click', () => {
       state.currentMonth--;
-      if (state.currentMonth < 0) {
-        state.currentMonth = 11;
-        state.currentYear--;
-      }
+      if (state.currentMonth < 0) { state.currentMonth = 11; state.currentYear--; }
       const today = new Date();
-      mobileWeekIndex = (state.currentYear === today.getFullYear() && state.currentMonth === today.getMonth())
-        ? Math.floor((today.getDate() - 1) / 7)
-        : 0;
+      mobileWeekIndex = (state.currentYear === today.getFullYear() && state.currentMonth === today.getMonth()) ? Math.floor((today.getDate() - 1) / 7) : 0;
       saveState({ skipHistory: true });
       renderAll();
     });
 
     document.getElementById('nextMonthBtn').addEventListener('click', () => {
       state.currentMonth++;
-      if (state.currentMonth > 11) {
-        state.currentMonth = 0;
-        state.currentYear++;
-      }
+      if (state.currentMonth > 11) { state.currentMonth = 0; state.currentYear++; }
       const today = new Date();
-      mobileWeekIndex = (state.currentYear === today.getFullYear() && state.currentMonth === today.getMonth())
-        ? Math.floor((today.getDate() - 1) / 7)
-        : 0;
+      mobileWeekIndex = (state.currentYear === today.getFullYear() && state.currentMonth === today.getMonth()) ? Math.floor((today.getDate() - 1) / 7) : 0;
       saveState({ skipHistory: true });
       renderAll();
     });
@@ -2637,18 +2889,12 @@
       setTimeout(() => document.getElementById('habitEditNameInput').focus(), 50);
     });
 
-    document.getElementById('habitEditNameInput').addEventListener('input', () => {
-      resetHabitDuplicateWarning();
-    });
+    document.getElementById('habitEditNameInput').addEventListener('input', resetHabitDuplicateWarning);
 
     document.getElementById('habitModalAddToListBtn').addEventListener('click', () => {
       const nameInput = document.getElementById('habitEditNameInput');
       const name = nameInput.value.trim();
-      if (!name) {
-        showToast('Lütfen önce bir alışkanlık adı yazın.');
-        nameInput.focus();
-        return;
-      }
+      if (!name) { showToast('Lütfen önce bir alışkanlık adı yazın.'); nameInput.focus(); return; }
       const norm = name.toLocaleLowerCase('tr-TR');
       if (hasHabitInLibrary(name) && pendingHabitDuplicateName !== norm) {
         pendingHabitDuplicateName = norm;
@@ -2679,9 +2925,7 @@
     });
     document.getElementById('remTabExam').addEventListener('click', () => setReminderTab('exam'));
     document.getElementById('remTabActivity').addEventListener('click', () => setReminderTab('activity'));
-    document.querySelectorAll('button[data-exam-kind]').forEach(btn => {
-      btn.addEventListener('click', () => setExamKind(btn.dataset.examKind));
-    });
+    document.querySelectorAll('button[data-exam-kind]').forEach(btn => btn.addEventListener('click', () => setExamKind(btn.dataset.examKind)));
 
     document.getElementById('reminderForm').addEventListener('submit', e => {
       e.preventDefault();
@@ -2689,26 +2933,18 @@
       const type = document.getElementById('reminderTypeInput').value;
       const day = Math.max(1, Math.min(getDaysInMonth(), Number(document.getElementById('reminderDayInput').value) || 1));
       const time = document.getElementById('reminderTimeInput').value;
-      const title = type === 'exam'
-        ? document.getElementById('remExamTitleInput').value.trim()
-        : (document.getElementById('remActTitleInput')?.value.trim() || '');
+      const title = type === 'exam' ? document.getElementById('remExamTitleInput').value.trim() : (document.getElementById('remActTitleInput')?.value.trim() || '');
       const place = type === 'activity' ? (document.getElementById('remActPlaceInput')?.value.trim() || '') : '';
       const examKind = type === 'exam' ? document.getElementById('remExamKindInput').value : '';
       const examRoom = type === 'exam' ? document.getElementById('remExamRoomInput').value.trim() : '';
       const examHall = type === 'exam' ? document.getElementById('remExamHallInput').value.trim() : '';
-
-      if (!title) {
-        showToast(type === 'exam' ? 'Lütfen sınav adı girin.' : 'Lütfen olay/aktivite adı girin.');
-        return;
-      }
+      if (!title) { showToast(type === 'exam' ? 'Lütfen sınav adı girin.' : 'Lütfen olay/aktivite adı girin.'); return; }
 
       const data = getCurrentMonthData();
       if (!Array.isArray(data.reminders)) data.reminders = [];
       if (editId) {
         const idx = data.reminders.findIndex(r => r.id === editId);
-        if (idx !== -1) {
-          data.reminders[idx] = { id: editId, type, day, time, title, place, examKind, examRoom, examHall };
-        }
+        if (idx !== -1) data.reminders[idx] = { id: editId, type, day, time, title, place, examKind, examRoom, examHall };
         showToast('Hatırlatıcı güncellendi.');
       } else {
         data.reminders.push({ id: uid(), type, day, time, title, place, examKind, examRoom, examHall });
@@ -2754,15 +2990,10 @@
         showToast('Lütfen geçerli bir başlangıç ve bitiş tarihi seçin.');
         return;
       }
-
       migrateEventsToGlobal();
       if (editId) {
         const ev = state.globalEvents.find(item => item.id === editId);
-        if (ev) {
-          ev.title = title.toUpperCase();
-          ev.startDate = startDate;
-          ev.endDate = endDate;
-        }
+        if (ev) { ev.title = title.toUpperCase(); ev.startDate = startDate; ev.endDate = endDate; }
         showToast('Dönem güncellendi.');
       } else {
         state.globalEvents.push({ id: uid(), title: title.toUpperCase(), startDate, endDate, lane: 0 });
@@ -2802,10 +3033,7 @@
       const endDateRaw = document.getElementById('bookEndDateInput').value.trim();
 
       if (!name || !startDate) return;
-      if (totalPages < 1) {
-        showToast('Lütfen toplam sayfa sayısını girin.');
-        return;
-      }
+      if (totalPages < 1) { showToast('Lütfen toplam sayfa sayısını girin.'); return; }
       if (isFinished && (!endDateRaw || endDateRaw < startDate)) {
         showToast('Bitti seçiliyse geçerli bir bitiş tarihi girin.');
         return;
@@ -2816,15 +3044,7 @@
       migrateBooksToGlobal();
       if (editId) {
         const b = state.globalBooks.find(item => item.id === editId);
-        if (b) {
-          b.name = name;
-          b.shortName = shortName;
-          b.startPage = startPage;
-          b.totalPages = totalPages;
-          b.startDate = startDate;
-          b.endDate = endDate;
-          b.autoExtend = autoExtend;
-        }
+        if (b) { b.name = name; b.shortName = shortName; b.startPage = startPage; b.totalPages = totalPages; b.startDate = startDate; b.endDate = endDate; b.autoExtend = autoExtend; }
         showToast('Kitap güncellendi.');
       } else {
         const newBook = { id: uid(), name, shortName, startPage, totalPages, startDate, endDate, autoExtend, color: '#0f172a', lane: 0 };
@@ -2845,9 +3065,7 @@
       migrateBooksToGlobal();
       state.globalBooks = state.globalBooks.filter(b => b.id !== id);
       delete state.globalBookLogs[id];
-      if (state.activeBookId === id) {
-        state.activeBookId = state.globalBooks[0] ? state.globalBooks[0].id : null;
-      }
+      if (state.activeBookId === id) state.activeBookId = state.globalBooks[0] ? state.globalBooks[0].id : null;
       saveState();
       closeModal('bookModal');
       const data = getCurrentMonthData();
@@ -2862,9 +3080,8 @@
       const hRaw = document.getElementById('sleepModalHours').value.trim();
       const mRaw = document.getElementById('sleepModalMinutes').value.trim();
       const data = getCurrentMonthData();
-      if (hRaw === '' && mRaw === '') {
-        delete data.sleep[day];
-      } else {
+      if (hRaw === '' && mRaw === '') delete data.sleep[day];
+      else {
         const h = Math.max(0, Math.min(16, Number(hRaw) || 0));
         const m = Math.max(0, Math.min(59, Number(mRaw) || 0));
         data.sleep[day] = Math.min(16, h + m / 60);
@@ -2893,24 +3110,14 @@
       if (id) {
         if (!nextName) return;
         const habit = data.habits.find(h => h.id === id);
-        if (habit) {
-          habit.name = nextName;
-          saveState();
-          renderHabits(data, getDaysInMonth());
-          showToast('Alışkanlık güncellendi.');
-        }
+        if (habit) { habit.name = nextName; saveState(); renderHabits(data, getDaysInMonth()); showToast('Alışkanlık güncellendi.'); }
       } else {
         const allBoxes = Array.from(document.querySelectorAll('.past-habit-checkbox'));
-        const uncheckedNorms = new Set(
-          allBoxes.filter(cb => !cb.checked).map(cb => cb.value.trim().toLocaleLowerCase('tr-TR'))
-        );
-        const existingNorms = new Set(
-          (data.habits || []).map(h => (h.name || '').trim().toLocaleLowerCase('tr-TR'))
-        );
+        const uncheckedNorms = new Set(allBoxes.filter(cb => !cb.checked).map(cb => cb.value.trim().toLocaleLowerCase('tr-TR')));
+        const existingNorms = new Set((data.habits || []).map(h => (h.name || '').trim().toLocaleLowerCase('tr-TR')));
 
         let addedCount = 0;
         let removedCount = 0;
-
         if (nextName) {
           const norm = nextName.toLocaleLowerCase('tr-TR');
           if (hasHabitInLibrary(nextName) && pendingHabitDuplicateName !== norm) {
@@ -2919,52 +3126,27 @@
             return;
           }
         }
-
         if (uncheckedNorms.size > 0) {
           const beforeLen = data.habits.length;
           data.habits = data.habits.filter(h => {
             const hNorm = (h.name || '').trim().toLocaleLowerCase('tr-TR');
-            if (uncheckedNorms.has(hNorm)) {
-              delete data.habitLogs[h.id];
-              return false;
-            }
+            if (uncheckedNorms.has(hNorm)) { delete data.habitLogs[h.id]; return false; }
             return true;
           });
           removedCount = beforeLen - data.habits.length;
         }
-
         allBoxes.forEach(cb => {
           if (!cb.checked) return;
           const name = cb.value.trim();
           const norm = name.toLocaleLowerCase('tr-TR');
-          if (name && !existingNorms.has(norm)) {
-            data.habits.push({ id: uid(), name });
-            existingNorms.add(norm);
-            addedCount++;
-          }
+          if (name && !existingNorms.has(norm)) { data.habits.push({ id: uid(), name }); existingNorms.add(norm); addedCount++; }
         });
-
-        if (nextName) {
-          data.habits.push({ id: uid(), name: nextName });
-          addedCount++;
-        }
-
-        if (addedCount === 0 && removedCount === 0) {
-          showToast('Değişiklik yapılmadı.');
-          closeModal('habitModal');
-          return;
-        }
-
+        if (nextName) { data.habits.push({ id: uid(), name: nextName }); addedCount++; }
+        if (addedCount === 0 && removedCount === 0) { showToast('Değişiklik yapılmadı.'); closeModal('habitModal'); return; }
         resetHabitDuplicateWarning();
         saveState();
         renderAll();
-        if (addedCount > 0 && removedCount > 0) {
-          showToast('Alışkanlık tablosu güncellendi.');
-        } else if (addedCount > 0) {
-          showToast(addedCount === 1 ? 'Alışkanlık tabloya eklendi.' : `${addedCount} alışkanlık tabloya eklendi.`);
-        } else {
-          showToast('Seçimi kaldırılan alışkanlık tablodan çıkarıldı.');
-        }
+        showToast('Alışkanlık tablosu güncellendi.');
       }
       closeModal('habitModal');
     });
@@ -2993,30 +3175,18 @@
 
       const data = getCurrentMonthData();
       if (!Array.isArray(data.goals)) data.goals = [];
-
       if (id) {
         const goal = data.goals.find(g => g.id === id);
         if (goal) {
           goal.text = text;
           goal.scope = scope;
-          if (dueDay === '') {
-            delete goal.dueDay;
-            delete goal.dueMonth;
-            delete goal.dueYear;
-          } else {
-            goal.dueDay = dueDay;
-            goal.dueMonth = dueMonth;
-            goal.dueYear = state.currentYear;
-          }
+          if (dueDay === '') { delete goal.dueDay; delete goal.dueMonth; delete goal.dueYear; }
+          else { goal.dueDay = dueDay; goal.dueMonth = dueMonth; goal.dueYear = state.currentYear; }
           showToast('Hedef güncellendi.');
         }
       } else {
         const newGoal = { id: uid(), text, done: false, scope };
-        if (dueDay !== '') {
-          newGoal.dueDay = dueDay;
-          newGoal.dueMonth = dueMonth;
-          newGoal.dueYear = state.currentYear;
-        }
+        if (dueDay !== '') { newGoal.dueDay = dueDay; newGoal.dueMonth = dueMonth; newGoal.dueYear = state.currentYear; }
         data.goals.push(newGoal);
         showToast('Hedef eklendi.');
       }
@@ -3036,7 +3206,6 @@
       showToast('Hedef silindi.');
     });
 
-    // JSON Yedek İndir
     document.getElementById('exportBtn').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -3050,7 +3219,6 @@
       showToast('Yedek indirildi.');
     });
 
-    // JSON Yedek Yükle
     document.getElementById('importInput').addEventListener('change', e => {
       const file = e.target.files[0];
       if (!file) return;
@@ -3058,26 +3226,16 @@
       reader.onload = ev => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          if (parsed && parsed.months) {
-            state = parsed;
-            saveState();
-            renderAll();
-            showToast('Yedek başarıyla yüklendi.');
-          } else {
-            showToast('Geçersiz yedek dosyası.');
-          }
-        } catch (err) {
-          showToast('Dosya okunamadı.');
-        }
+          if (parsed && parsed.months) { state = parsed; saveState(); renderAll(); showToast('Yedek başarıyla yüklendi.'); }
+          else showToast('Geçersiz yedek dosyası.');
+        } catch (err) { showToast('Dosya okunamadı.'); }
       };
       reader.readAsText(file);
       e.target.value = '';
     });
 
-    // Bu Ayı Temizle
     document.getElementById('clearDemoBtn').addEventListener('click', () => {
-      const key = getMonthKey();
-      state.months[key] = createEmptyMonthData();
+      state.months[getMonthKey()] = createEmptyMonthData();
       saveState();
       renderAll();
       showToast('Bu ayın verileri temizlendi.');
@@ -3085,54 +3243,37 @@
 
     document.getElementById('undoBtn').addEventListener('click', undo);
     document.getElementById('redoBtn').addEventListener('click', redo);
+    document.getElementById('driveSaveBtn').addEventListener('click', saveStateToDrive);
+    document.getElementById('drivePullBtn').addEventListener('click', prepareDrivePull);
+    document.getElementById('drivePullConfirmBtn').addEventListener('click', applyDrivePullWithBackup);
 
-    document.addEventListener('keydown', e => {
+    document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        const modalIds = ['eventModal', 'habitModal', 'goalModal', 'reminderModal', 'dayRemindersModal', 'bookModal', 'sleepModal'];
-        modalIds.forEach(id => {
+        ['eventModal', 'habitModal', 'goalModal', 'reminderModal', 'dayRemindersModal', 'bookModal', 'sleepModal', 'drivePullModal'].forEach(id => {
           const el = document.getElementById(id);
           if (el && !el.classList.contains('hidden')) closeModal(id);
         });
         return;
       }
-
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-      const isTextInput = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
-      if (isTextInput) return;
+      if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
 
       const isMod = e.ctrlKey || e.metaKey;
       const key = e.key.toLowerCase();
-
       if (!isMod) {
         if (e.altKey) return;
-        const anyModalOpen = ['eventModal', 'habitModal', 'goalModal', 'reminderModal', 'dayRemindersModal', 'bookModal', 'sleepModal']
-          .some(id => {
-            const el = document.getElementById(id);
-            return el && !el.classList.contains('hidden');
-          });
+        const anyModalOpen = ['eventModal', 'habitModal', 'goalModal', 'reminderModal', 'dayRemindersModal', 'bookModal', 'sleepModal', 'drivePullModal']
+          .some(id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); });
         if (anyModalOpen) return;
-
-        if (key === 'a') {
-          e.preventDefault();
-          document.getElementById('prevMonthBtn').click();
-        } else if (key === 'd') {
-          e.preventDefault();
-          document.getElementById('nextMonthBtn').click();
-        }
+        if (key === 'a') { e.preventDefault(); document.getElementById('prevMonthBtn').click(); }
+        else if (key === 'd') { e.preventDefault(); document.getElementById('nextMonthBtn').click(); }
         return;
       }
-
-      if (key === 'z' && !e.shiftKey) {
-        e.preventDefault();
-        undo();
-      } else if (key === 'y' || (key === 'z' && e.shiftKey)) {
-        e.preventDefault();
-        redo();
-      }
+      if (key === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }
+      else if (key === 'y' || (key === 'z' && e.shiftKey)) { e.preventDefault(); redo(); }
     });
 
     window.onload = function () {
-      // iOS ana ekran simgesinin "T" yerine webdeki kitap ikonu olarak görünmesi için PNG üret
       try {
         const appleLink = document.getElementById('appleTouchIconLink');
         if (appleLink) {
@@ -3168,13 +3309,9 @@
 
       loadState();
       renderAll();
-
-      // Dikey mobilde tabloları sağa/sola kaydırarak hafta değiştirme
       attachWeekSwipe(document.getElementById('habitInnerWrapper'));
       attachWeekSwipe(document.getElementById('sleepInnerWrapper'));
       attachWeekSwipe(document.getElementById('readingGridContainer'));
-
-      // Dikey mobilde ekran kenarlarından kaydırarak önceki / sonraki aya geçiş
       attachEdgeHistorySwipe();
 
       window.addEventListener('resize', () => {
