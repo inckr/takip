@@ -671,6 +671,7 @@
     let driveTokenClient = null;
     let pendingDrivePayload = null;
     let pendingDriveFileId = null;
+    let isDriveSaving = false;
 
     function loadGoogleIdentityScript() {
       if (window.google && window.google.accounts && window.google.accounts.oauth2) {
@@ -782,6 +783,13 @@
 
     // Kural 2: Tek dosya (Takip/takip-state.json) + schemaVersion & exportedAt damgası.
     async function saveStateToDrive() {
+      if (isDriveSaving) return;
+      isDriveSaving = true;
+      const saveBtn = document.getElementById('driveSaveBtn');
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.classList.add('opacity-60', 'cursor-not-allowed');
+      }
       try {
         if (!isStateSafeToUpload(state)) {
           showToast('Boş/eksik veri Drive üzerine yazılmadı.');
@@ -835,6 +843,12 @@
       } catch (err) {
         if (err && err.message !== 'Missing Client ID') {
           showToast('Drive kaydı başarısız: ' + (err.message || 'hata'));
+        }
+      } finally {
+        isDriveSaving = false;
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.classList.remove('opacity-60', 'cursor-not-allowed');
         }
       }
     }
