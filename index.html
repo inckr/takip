@@ -893,22 +893,12 @@
     function applyDrivePullWithBackup() {
       if (!pendingDrivePayload) return;
       try {
-        // Çekim öncesi otomatik yerel yedek (localStorage + indirme)
+        // Çekim öncesi otomatik yerel yedek (sadece localStorage, dosya indirme yok)
         const preBackup = JSON.stringify({
           backedUpAt: new Date().toISOString(),
           state
         });
         localStorage.setItem(DRIVE_PRE_PULL_BACKUP_KEY, preBackup);
-
-        const blob = new Blob([preBackup], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `takip-cekme-oncesi-yedek-${getMonthKey()}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
 
         state = pendingDrivePayload;
         migrateEventsToGlobal();
@@ -916,7 +906,7 @@
         saveState();
         renderAll();
         closeModal('drivePullModal');
-        showToast('Yedek alındı ve Drive verisi uygulandı.');
+        showToast('Drive verisi uygulandı.');
       } catch (err) {
         showToast('Uygulama sırasında hata oluştu.');
       } finally {
