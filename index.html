@@ -660,12 +660,12 @@
     const DRIVE_CONFIG = {
       CLIENT_ID: '349245229131-pgnebheuca9cp6scregt02qevpvda4pp.apps.googleusercontent.com',
       SCOPE: 'https://www.googleapis.com/auth/drive.file',
+      FOLDER_NAME: 'Takip',
       FILE_NAME: 'takip-state.json',
       SCHEMA_VERSION: 1
     };
-    const DRIVE_PRE_PULL_BACKUP_KEY = 'dijital_bullet_journal_pre_drive_pull_v1';
+    const DRIVE_PRE_PULL_BACKUP_KEY = 'dijital_bullet_journal_pre_pull_backup_v1';
 
-    // Kural 1: Erişim token'ı yalnızca bellek içinde tutulur (localStorage'a yazılmaz).
     let driveMemoryToken = null;
     let driveTokenExpiresAt = 0;
     let driveTokenClient = null;
@@ -673,11 +673,10 @@
     let pendingDriveFileId = null;
 
     function loadGoogleIdentityScript() {
+      if (window.google && window.google.accounts && window.google.accounts.oauth2) {
+        return Promise.resolve();
+      }
       return new Promise((resolve, reject) => {
-        if (window.google && window.google.accounts && window.google.accounts.oauth2) {
-          resolve();
-          return;
-        }
         const existing = document.getElementById('gis-script');
         if (existing) {
           existing.addEventListener('load', () => resolve(), { once: true });
@@ -743,9 +742,37 @@
       return hasAnyData || gBooks > 0 || gEvents > 0;
     }
 
-    async function findDriveStateFile(token) {
-      const q = encodeURIComponent(`name = '${DRIVE_CONFIG.FILE_NAME}' and trashed = false`);
-      const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime)&pageSize=1`, {
+    async function findOrCreateDriveFolder(token, createIfMissing = true) {
+      const q = encodeURIComponent(`name = '${DRIVE_CONFIG.FOLDER_NAME}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
+      const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&pageSize=1`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) throw new Error('Drive klasör araması başarısız.');
+      const json = await res.json();
+      if (json.files && json.files[0]) return json.files[0];
+      if (!createIfMissing) return null;
+
+      const createRes = await fetch('https://www.googleapis.com/drive/v3/files', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: DRIVE_CONFIG.FOLDER_NAME,
+          mimeType: 'application/vnd.google-apps.folder'
+        })
+      });
+      if (!createRes.ok) throw new Error('Drive klasörü oluşturulamadı.');
+      return await createRes.json();
+    }
+
+    async function findDriveStateFile(token, folderId = null) {
+      const baseQuery = folderId
+        ? `name = '${DRIVE_CONFIG.FILE_NAME}' and '${folderId}' in parents and trashed = false`
+        : `name = '${DRIVE_CONFIG.FILE_NAME}' and trashed = false`;
+      const q = encodeURIComponent(baseQuery);
+      const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime,parents)&pageSize=1`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (!res.ok) throw new Error('Drive dosya araması başarısız.');
@@ -753,7 +780,7 @@
       return (json.files && json.files[0]) || null;
     }
 
-    // Kural 2: Tek dosya (takip-state.json) + schemaVersion & exportedAt damgası.
+    // Kural 2: Tek dosya (Takip/takip-state.json) + schemaVersion & exportedAt damgası.
     async function saveStateToDrive() {
       try {
         if (!isStateSafeToUpload(state)) {
@@ -761,7 +788,8 @@
           return;
         }
         const token = await requestDriveAccessToken(false);
-        const existing = await findDriveStateFile(token);
+        const folder = await findOrCreateDriveFolder(token, true);
+        const existing = await findDriveStateFile(token, folder.id);
 
         const envelope = {
           schemaVersion: DRIVE_CONFIG.SCHEMA_VERSION,
@@ -780,12 +808,13 @@
             body: bodyText
           });
           if (!res.ok) throw new Error('Drive güncelleme başarısız.');
-          showToast('Drive güncellendi (takip-state.json).');
+          showToast('Drive güncellendi (Takip/takip-state.json).');
         } else {
           const boundary = 'takip_boundary_' + Date.now();
           const metadata = JSON.stringify({
             name: DRIVE_CONFIG.FILE_NAME,
-            mimeType: 'application/json'
+            mimeType: 'application/json',
+            parents: [folder.id]
           });
           const multipartBody =
             `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metadata}\r\n` +
@@ -801,7 +830,7 @@
             body: multipartBody
           });
           if (!res.ok) throw new Error('Drive dosyası oluşturulamadı.');
-          showToast('Drive’a kaydedildi (takip-state.json).');
+          showToast('Drive’a kaydedildi (Takip/takip-state.json).');
         }
       } catch (err) {
         if (err && err.message !== 'Missing Client ID') {
@@ -814,9 +843,10 @@
     async function prepareDrivePull() {
       try {
         const token = await requestDriveAccessToken(false);
-        const file = await findDriveStateFile(token);
+        const folder = await findOrCreateDriveFolder(token, false);
+        const file = (folder ? await findDriveStateFile(token, folder.id) : null) || await findDriveStateFile(token, null);
         if (!file || !file.id) {
-          showToast('Drive’da takip-state.json bulunamadı.');
+          showToast('Drive’da Takip/takip-state.json bulunamadı.');
           return;
         }
         const res = await fetch(`https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`, {
