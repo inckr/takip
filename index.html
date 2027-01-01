@@ -1185,26 +1185,98 @@
       }, 2400);
     }
 
-    function setBookStatus(status) {
-      const isFinished = status === 'finished';
-      const statusInput = document.getElementById('bookStatusInput');
-      const finBtn = document.getElementById('bookFinishedBtn');
-      const notFinBtn = document.getElementById('bookNotFinishedBtn');
-      const endDateInput = document.getElementById('bookEndDateInput');
-      if (statusInput) statusInput.value = status;
-      if (finBtn && notFinBtn) {
-        if (isFinished) {
-          finBtn.className = 'py-1.5 text-xs font-semibold text-slate-900 bg-slate-200 border-r border-slate-300 transition';
-          notFinBtn.className = 'py-1.5 text-xs font-semibold text-slate-600 bg-white hover:bg-slate-50 transition';
+    let lastModalOpenAt = 0;
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      lastModalOpenAt = Date.now();
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openSleepModal(day, currentVal) {
+      const prevLastDay = getPrevMonthLastDay();
+      const prevLabel = Number(day) === 1 ? prevLastDay : Number(day) - 1;
+      document.getElementById('sleepModalTitle').textContent = `${prevLabel} → ${day} Gecesi Uyku Saati`;
+      document.getElementById('sleepModalDay').value = day;
+      const hoursInput = document.getElementById('sleepModalHours');
+      const minsInput = document.getElementById('sleepModalMinutes');
+      if (currentVal !== undefined && currentVal !== '' && !isNaN(Number(currentVal))) {
+        const totalMins = Math.round(Number(currentVal) * 60);
+        hoursInput.value = Math.floor(totalMins / 60);
+        minsInput.value = totalMins % 60;
+      } else {
+        hoursInput.value = '';
+        minsInput.value = '';
+      }
+      openModal('sleepModal');
+      setTimeout(() => {
+        hoursInput.focus();
+        hoursInput.select();
+      }, 50);
+    }
+
+    function setGoalScope(scope) {
+      document.getElementById('goalScopeInput').value = scope;
+      const activeStyles = {
+        weekly: 'py-1.5 text-xs font-semibold rounded-lg bg-white text-emerald-600 shadow-xs transition',
+        monthly: 'py-1.5 text-xs font-semibold rounded-lg bg-white text-blue-600 shadow-xs transition',
+        yearly: 'py-1.5 text-xs font-semibold rounded-lg bg-white text-amber-600 shadow-xs transition'
+      };
+      document.querySelectorAll('button[data-goal-scope]').forEach(btn => {
+        if (btn.dataset.goalScope === scope) {
+          btn.className = activeStyles[scope] || activeStyles.monthly;
         } else {
-          finBtn.className = 'py-1.5 text-xs font-semibold text-slate-600 bg-white hover:bg-slate-50 border-r border-slate-300 transition';
-          notFinBtn.className = 'py-1.5 text-xs font-semibold text-slate-900 bg-slate-200 transition';
+          btn.className = 'py-1.5 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition';
         }
-      }
-      if (endDateInput) {
-        endDateInput.disabled = !isFinished;
-        if (!isFinished) endDateInput.value = '';
-      }
+      });
+    }
+
+    function openGoalModal(goal = null) {
+      const isEdit = Boolean(goal);
+      document.getElementById('goalModalTitle').textContent = isEdit ? 'Hedef Düzenle' : 'Hedef Ekle';
+      document.getElementById('goalEditId').value = isEdit ? goal.id : '';
+      document.getElementById('goalEditTextInput').value = isEdit ? goal.text : '';
+      document.getElementById('goalEditMonthInput').value = (isEdit && goal.dueMonth !== undefined && goal.dueMonth !== null) ? String(goal.dueMonth) : String(state.currentMonth);
+      document.getElementById('goalEditDueInput').value = (isEdit && goal.dueDay) ? goal.dueDay : '';
+      document.getElementById('goalModalDeleteBtn').classList.toggle('hidden', !isEdit);
+      setGoalScope(isEdit && goal.scope ? goal.scope : 'monthly');
+      openModal('goalModal');
+      setTimeout(() => {
+        const inp = document.getElementById('goalEditTextInput');
+        inp.focus();
+        if (isEdit) inp.select();
+      }, 50);
+    }
+
+    function attachEdgeHistorySwipe() {
+      let startX = 0;
+      let startY = 0;
+      document.addEventListener('touchstart', (e) => {
+        if (!isMobilePortrait() || !e.touches || !e.touches[0]) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        if (!isMobilePortrait() || !e.changedTouches || !e.changedTouches[0]) return;
+        const w = window.innerWidth;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        if (startX < 35 && dx > 0) {
+          document.getElementById('prevMonthBtn').click();
+        } else if (startX > w - 35 && dx < 0) {
+          document.getElementById('nextMonthBtn').click();
+        }
+      }, { passive: true });
     }
 
     function renderHabits(data, days) {
@@ -1466,122 +1538,6 @@
           renderHabits(data, days);
         });
       });
-    }
-
-    function renderAll() {
-      const label = document.getElementById('currentMonthLabel');
-      if (label) {
-        label.textContent = `${MONTH_NAMES_TR[state.currentMonth]} ${state.currentYear}`;
-      }
-      const data = getCurrentMonthData();
-      const days = getDaysInMonth();
-      renderHabits(data, days);
-      renderEventsBand(data, days);
-      renderSleepChartAndInputs(data, days);
-      renderMiniAgenda(data, days);
-      renderReadingTracker(data, days);
-      renderGoals(data);
-      updateKPIs(data, days);
-    }
-
-    function formatSleepDuration(hoursFloat) {
-      const val = Number(hoursFloat);
-      if (isNaN(val) || val <= 0) return '0 s 0 dk';
-      const totalMins = Math.round(val * 60);
-      const h = Math.floor(totalMins / 60);
-      const m = totalMins % 60;
-      return `${h} s ${m} dk`;
-    }
-
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
-    function openSleepModal(day, currentVal) {
-      const prevLastDay = getPrevMonthLastDay();
-      const prevLabel = Number(day) === 1 ? prevLastDay : Number(day) - 1;
-      document.getElementById('sleepModalTitle').textContent = `${prevLabel} → ${day} Gecesi Uyku Saati`;
-      document.getElementById('sleepModalDay').value = day;
-      const hoursInput = document.getElementById('sleepModalHours');
-      const minsInput = document.getElementById('sleepModalMinutes');
-      if (currentVal !== undefined && currentVal !== '' && !isNaN(Number(currentVal))) {
-        const totalMins = Math.round(Number(currentVal) * 60);
-        hoursInput.value = Math.floor(totalMins / 60);
-        minsInput.value = totalMins % 60;
-      } else {
-        hoursInput.value = '';
-        minsInput.value = '';
-      }
-      openModal('sleepModal');
-      setTimeout(() => {
-        hoursInput.focus();
-        hoursInput.select();
-      }, 50);
-    }
-
-    function setGoalScope(scope) {
-      document.getElementById('goalScopeInput').value = scope;
-      const activeStyles = {
-        weekly: 'py-1.5 text-xs font-semibold rounded-lg bg-white text-emerald-600 shadow-xs transition',
-        monthly: 'py-1.5 text-xs font-semibold rounded-lg bg-white text-blue-600 shadow-xs transition',
-        yearly: 'py-1.5 text-xs font-semibold rounded-lg bg-white text-amber-600 shadow-xs transition'
-      };
-      document.querySelectorAll('button[data-goal-scope]').forEach(btn => {
-        if (btn.dataset.goalScope === scope) {
-          btn.className = activeStyles[scope] || activeStyles.monthly;
-        } else {
-          btn.className = 'py-1.5 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition';
-        }
-      });
-    }
-
-    function openGoalModal(goal = null) {
-      const isEdit = Boolean(goal);
-      document.getElementById('goalModalTitle').textContent = isEdit ? 'Hedef Düzenle' : 'Hedef Ekle';
-      document.getElementById('goalEditId').value = isEdit ? goal.id : '';
-      document.getElementById('goalEditTextInput').value = isEdit ? goal.text : '';
-      document.getElementById('goalEditMonthInput').value = (isEdit && goal.dueMonth !== undefined && goal.dueMonth !== null) ? String(goal.dueMonth) : String(state.currentMonth);
-      document.getElementById('goalEditDueInput').value = (isEdit && goal.dueDay) ? goal.dueDay : '';
-      document.getElementById('goalModalDeleteBtn').classList.toggle('hidden', !isEdit);
-      setGoalScope(isEdit && goal.scope ? goal.scope : 'monthly');
-      openModal('goalModal');
-      setTimeout(() => {
-        const inp = document.getElementById('goalEditTextInput');
-        inp.focus();
-        if (isEdit) inp.select();
-      }, 50);
-    }
-
-    function attachEdgeHistorySwipe() {
-      let startX = 0;
-      let startY = 0;
-      document.addEventListener('touchstart', (e) => {
-        if (!isMobilePortrait() || !e.touches || !e.touches[0]) return;
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-      }, { passive: true });
-      document.addEventListener('touchend', (e) => {
-        if (!isMobilePortrait() || !e.changedTouches || !e.changedTouches[0]) return;
-        const w = window.innerWidth;
-        const dx = e.changedTouches[0].clientX - startX;
-        const dy = e.changedTouches[0].clientY - startY;
-        if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-        if (startX < 35 && dx > 0) {
-          document.getElementById('prevMonthBtn').click();
-        } else if (startX > w - 35 && dx < 0) {
-          document.getElementById('nextMonthBtn').click();
-        }
-      }, { passive: true });
     }
 
     function renderEventsBand(data, days) {
@@ -2885,7 +2841,12 @@
 
     ['eventModal', 'habitModal', 'goalModal', 'reminderModal', 'dayRemindersModal', 'bookModal', 'sleepModal', 'drivePullModal'].forEach(id => {
       const overlay = document.getElementById(id);
-      if (overlay) overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(id); });
+      if (overlay) {
+        overlay.addEventListener('click', e => {
+          if (Date.now() - lastModalOpenAt < 250) return;
+          if (e.target === overlay) closeModal(id);
+        });
+      }
     });
 
     document.getElementById('prevMonthBtn').addEventListener('click', () => {
@@ -3302,6 +3263,53 @@
       if (key === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }
       else if (key === 'y' || (key === 'z' && e.shiftKey)) { e.preventDefault(); redo(); }
     });
+
+    function formatSleepDuration(hoursFloat) {
+      const n = Number(hoursFloat);
+      if (isNaN(n) || n <= 0) return '0 s 0 dk';
+      const totalMins = Math.round(n * 60);
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      return `${h} s ${m} dk`;
+    }
+
+    function setBookStatus(status) {
+      const isFinished = status === 'finished';
+      const input = document.getElementById('bookStatusInput');
+      const endInput = document.getElementById('bookEndDateInput');
+      const finBtn = document.getElementById('bookFinishedBtn');
+      const notFinBtn = document.getElementById('bookNotFinishedBtn');
+      if (input) input.value = isFinished ? 'finished' : 'not_finished';
+      if (endInput) {
+        endInput.disabled = !isFinished;
+        if (!isFinished) endInput.value = '';
+      }
+      if (finBtn && notFinBtn) {
+        if (isFinished) {
+          finBtn.className = 'py-1.5 text-xs font-semibold text-slate-900 bg-slate-200 border-r border-slate-300 transition';
+          notFinBtn.className = 'py-1.5 text-xs font-semibold text-slate-600 bg-white hover:bg-slate-50 transition';
+        } else {
+          finBtn.className = 'py-1.5 text-xs font-semibold text-slate-600 bg-white hover:bg-slate-50 border-r border-slate-300 transition';
+          notFinBtn.className = 'py-1.5 text-xs font-semibold text-slate-900 bg-slate-200 transition';
+        }
+      }
+    }
+
+    function renderAll() {
+      const data = getCurrentMonthData();
+      const days = getDaysInMonth();
+      const labelEl = document.getElementById('currentMonthLabel');
+      if (labelEl) {
+        labelEl.textContent = `${MONTH_NAMES_TR[state.currentMonth]} ${state.currentYear}`;
+      }
+      if (typeof renderHabits === 'function') renderHabits(data, days);
+      if (typeof renderEventsBand === 'function') renderEventsBand(data, days);
+      if (typeof renderSleepChartAndInputs === 'function') renderSleepChartAndInputs(data, days);
+      if (typeof renderMiniAgenda === 'function') renderMiniAgenda(data, days);
+      if (typeof renderReadingTracker === 'function') renderReadingTracker(data, days);
+      if (typeof renderGoals === 'function') renderGoals(data);
+      if (typeof updateKPIs === 'function') updateKPIs(data, days);
+    }
 
     window.onload = function () {
       try {
